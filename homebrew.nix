@@ -8,6 +8,8 @@ _: {
       upgrade = true;
     };
 
+    brews = [ "cameroncooke/axe/axe" ];
+
     casks = [
       "1password"
       "affinity-designer"
