@@ -5,6 +5,10 @@
 
     package = pkgs.claude-code;
 
+    plugins = {
+      no-compaction = ./claude-plugins/no-compaction;
+    };
+
     mcpServers = {
       chrome-devtools = {
         command = "bunx";
