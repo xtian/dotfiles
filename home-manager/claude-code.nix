@@ -1,5 +1,12 @@
 { pkgs, ... }:
+let
+  rex = pkgs.writeShellScriptBin "rex" ''
+    exec "/Applications/Rex Beta.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex" "$@"
+  '';
+in
 {
+  home.packages = [ rex ];
+
   programs.claude-code = {
     enable = true;
 
@@ -8,6 +15,22 @@
     plugins = {
       no-compaction = ./claude-plugins/no-compaction;
     };
+
+    skills.rex = ''
+      ---
+      name: rex
+      description: Use the rex CLI to manage Rex sessions, open tabs, arrange panes, run commands, inspect terminal output, and control connected Rex apps.
+      metadata:
+        rex-stub: "2"
+      ---
+      <!-- Installed by "rex skill setup". Remove it with "rex skill remove". -->
+
+      Run `rex __internal skill` and follow the guide it prints. The guide comes from
+      the installed Rex CLI, so it describes the commands available in that version.
+
+      If the command fails, the installed Rex version predates the guide. Start with
+      `rex whoami --json`, then use `rex --help` and `rex COMMAND --help`.
+    '';
 
     mcpServers = {
       chrome-devtools = {
@@ -27,27 +50,16 @@
       tui = "fullscreen";
 
       enabledPlugins = {
-        "code-simplifier@claude-plugins-official" = true;
       };
 
       hooks = {
-        Stop = [
+        SessionStart = [
           {
             hooks = [
               {
                 type = "command";
-                command = "afplay /System/Library/Sounds/Submarine.aiff";
-              }
-            ];
-          }
-        ];
-        Notification = [
-          {
-            matcher = "permission_prompt";
-            hooks = [
-              {
-                type = "command";
-                command = "afplay /System/Library/Sounds/Bottle.aiff";
+                command = "/bin/sh -c 'rex __internal session-start --agent claude 2>/dev/null || true'";
+                timeout = 5;
               }
             ];
           }
