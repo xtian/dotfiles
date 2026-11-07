@@ -38,6 +38,7 @@ _: {
       "rectangle"
       "sublime-merge"
       "sublime-text"
+      "tailscale-app"
       "the-unarchiver"
       "transmission"
       "vlc"
