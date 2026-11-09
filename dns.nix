@@ -52,7 +52,7 @@ in
   environment.etc."nix-darwin-profiles/dns.mobileconfig".source = profile;
 
   system.activationScripts.postActivation.text = ''
-    if ! /usr/bin/profiles list 2>/dev/null | grep -q "${profileUUID}"; then
+    if ! /usr/bin/profiles show -type configuration 2>/dev/null | grep -q "profileUUID: ${profileUUID}"; then
       echo >&2 "warning: encrypted DNS profile is not installed or is out of date."
       echo >&2 "  Run: open ${profilePath}"
       echo >&2 "  Then approve it in System Settings > General > Device Management."
