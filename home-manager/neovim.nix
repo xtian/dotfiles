@@ -18,12 +18,24 @@
     initLua = ''
       vim.opt.shortmess:append("I")
 
-      vim.opt.background = "light"
       vim.cmd("colorscheme gruvbox")
 
       vim.opt.laststatus = 2
 
-      vim.g.airline_theme = "base16_gruvbox_light_medium"
+      local function airline_theme()
+        return "base16_gruvbox_" .. vim.o.background .. "_medium"
+      end
+
+      vim.g.airline_theme = airline_theme()
+
+      vim.api.nvim_create_autocmd("OptionSet", {
+        pattern = "background",
+        callback = function()
+          if vim.fn.exists(":AirlineTheme") == 2 then
+            vim.cmd("AirlineTheme " .. airline_theme())
+          end
+        end,
+      })
 
       vim.g.airline_left_sep = ""
       vim.g.airline_right_sep = ""
