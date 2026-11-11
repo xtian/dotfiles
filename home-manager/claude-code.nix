@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, primaryUser, ... }:
 let
   rex = pkgs.writeShellScriptBin "rex" ''
     exec "/Applications/Rex Beta.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex" "$@"
@@ -35,6 +35,12 @@ in
           "chrome-devtools-mcp@latest"
           "--channel=beta"
           "--autoConnect"
+        ];
+      };
+      omp-instances = {
+        command = "${pkgs.bun}/bin/bun";
+        args = [
+          "/Users/${primaryUser}/.local/share/omp-instances-control-plane/packages/mcp-server/src/server.ts"
         ];
       };
     };
@@ -104,6 +110,7 @@ in
           "WebFetch(domain:svelte.dev)"
           "WebSearch"
           "mcp__chrome-devtools__*"
+          "mcp__omp-instances__*"
         ];
       };
     };
