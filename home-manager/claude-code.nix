@@ -12,10 +12,6 @@ in
 
     package = pkgs.claude-code;
 
-    plugins = {
-      no-compaction = ./claude-plugins/no-compaction;
-    };
-
     skills.rex = ''
       ---
       name: rex
