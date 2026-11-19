@@ -16,11 +16,17 @@
     softwareupdate --install-rosetta --agree-to-license
   '';
 
-  determinateNix.customSettings.trusted-users = [
-    "root"
-    "@admin"
-    primaryUser
-  ];
+  determinateNix.customSettings = {
+    # Keep build-time deps of rooted paths so dev shells don't trigger rebuilds after GC
+    keep-derivations = true;
+    keep-outputs = true;
+
+    trusted-users = [
+      "root"
+      "@admin"
+      primaryUser
+    ];
+  };
 
   system.defaults = {
     dock = {
@@ -159,6 +165,25 @@
         "524288"
       ];
       RunAtLoad = true;
+    };
+  };
+
+  # determinate-nixd GCs unrooted paths but never prunes profile generations
+  launchd.daemons.nix-delete-old-generations = {
+    serviceConfig = {
+      Label = "nix.delete-old-generations";
+      ProgramArguments = [
+        "/nix/var/nix/profiles/default/bin/nix-collect-garbage"
+        "--delete-older-than"
+        "14d"
+      ];
+      StartCalendarInterval = [
+        {
+          Hour = 3;
+          Minute = 0;
+          Weekday = 0;
+        }
+      ];
     };
   };
 }
