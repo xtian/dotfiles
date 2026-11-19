@@ -139,13 +139,6 @@ in
           };
         };
 
-        nil = {
-          settings = {
-            formatting.command = [ (pkgs.lib.getExe pkgs.nixfmt) ];
-            nix.flake.autoArchive = true;
-          };
-        };
-
         oxfmt.binary = {
           path = pkgs.lib.getExe zed-oxfmt;
           arguments = [ "--lsp" ];
