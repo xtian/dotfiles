@@ -111,6 +111,12 @@
       enableGitIntegration = true;
     };
 
+    direnv = {
+      enable = true;
+      config.global.hide_env_diff = true;
+      nix-direnv.enable = true;
+    };
+
     eza = {
       enable = true;
       enableFishIntegration = true;
