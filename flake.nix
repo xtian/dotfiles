@@ -21,10 +21,6 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    kimi-cli = {
-      url = "github:MoonshotAI/kimi-cli";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     nix-darwin = {
       url = "github:nix-darwin/nix-darwin/master";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -32,7 +28,6 @@
     ragenix = {
       url = "github:yaxitech/ragenix";
       inputs.nixpkgs.follows = "nixpkgs";
-      inputs.agenix.inputs.home-manager.follows = "home-manager";
       inputs.rust-overlay.follows = "rust-overlay";
     };
     rust-overlay = {

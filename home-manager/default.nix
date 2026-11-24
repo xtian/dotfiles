@@ -2,9 +2,7 @@
   config,
   pkgs,
   primaryUser,
-  kimi-cli,
   rbwConfigPath,
-  system,
   ...
 }:
 {
@@ -76,7 +74,6 @@
       lsof
       nil
       opencode
-      kimi-cli.packages.${system}.kimi-cli
       nixd
       nodejs
       omp
