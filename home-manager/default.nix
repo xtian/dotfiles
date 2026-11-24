@@ -62,6 +62,7 @@
     };
 
     packages = with pkgs; [
+      antigravity-cli
       beam29Packages.elixir_1_20
       beam29Packages.expert
       coreutils
