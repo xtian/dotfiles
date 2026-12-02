@@ -47,7 +47,7 @@
         "/System/Applications/Messages.app"
         "/System/Applications/Mail.app"
         "/System/Applications/Calendar.app"
-        "/Applications/Rex Beta.app"
+        "/Applications/Rex.app"
         "/Applications/Zed.app"
         "/Applications/Sublime Merge.app"
         "/Applications/Obsidian.app"
