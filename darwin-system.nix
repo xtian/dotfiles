@@ -12,6 +12,11 @@
     };
   };
 
+  environment.etc."ssh/ssh_config.d/000-post-quantum.conf".text = ''
+    KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768nistp256-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521
+    Ciphers ^aes256-gcm@openssh.com,chacha20-poly1305@openssh.com
+  '';
+
   system.activationScripts.extraActivation.text = ''
     softwareupdate --install-rosetta --agree-to-license
   '';
