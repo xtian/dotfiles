@@ -65,10 +65,30 @@ let
     prettier.allowed = false;
   };
 
-  # Apply oxlint's safe fixes before formatting, matching `oxlint --fix` + oxfmt in treefmt
+  # Apply oxlint's safe fixes before formatting, matching `oxlint --fix` + oxfmt in treefmt.
+  # eslint is redundant with oxlint and only reports `eslint/noLibrary` in these projects.
   oxcLintedLanguage = oxcLanguage // {
     formatter = [ { code_action = "source.fixAll.oxc"; } ] ++ oxcFormatter;
+    language_servers = [
+      "!eslint"
+      "..."
+    ];
   };
+
+  oxcLintedNoTailwind = oxcLintedLanguage // {
+    language_servers = [
+      "!eslint"
+      "!tailwindcss-language-server"
+      "..."
+    ];
+  };
+
+  # Listed explicitly (no "...") so the elixir extension's other servers
+  # (elixir-ls, next-ls, lexical, dexter) never start, including for HEEx/EEx.
+  elixirLanguageServers = [
+    "expert"
+    "tailwindcss-language-server"
+  ];
 in
 {
   programs.zed-editor = {
@@ -78,6 +98,7 @@ in
     extensions = [
       "dockerfile"
       "elixir"
+      "env"
       "fish"
       "git-firefly"
       "html"
@@ -87,6 +108,8 @@ in
       "oxc"
       "solidity"
       "svelte"
+      "toml"
+      "zig"
     ];
 
     userSettings = {
@@ -112,22 +135,25 @@ in
             command = pkgs.lib.getExe zed-mix-format;
             arguments = [ "{buffer_path}" ];
           };
-          language_servers = [
-            "expert"
-            "tailwindcss-language-server"
-          ];
+          language_servers = elixirLanguageServers;
         };
+        EEx.language_servers = elixirLanguageServers;
+        HEEx.language_servers = elixirLanguageServers;
         Fish.formatter.external = {
           command = pkgs.lib.getExe' pkgs.fish "fish_indent";
         };
         HTML = oxcLanguage;
-        JavaScript = oxcLintedLanguage;
+        JavaScript = oxcLintedNoTailwind;
         JSON = oxcLanguage;
         JSONC = oxcLanguage;
         Markdown = oxcLanguage;
+        Nix.language_servers = [
+          "nixd"
+          "!nil"
+        ];
         Svelte = oxcLintedLanguage;
-        TSX = oxcLintedLanguage;
-        TypeScript = oxcLintedLanguage;
+        TSX = oxcLintedNoTailwind;
+        TypeScript = oxcLintedNoTailwind;
         YAML = oxcLanguage;
       };
 
