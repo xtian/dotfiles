@@ -1,4 +1,9 @@
-{ hostName, primaryUser, ... }:
+{
+  config,
+  hostName,
+  primaryUser,
+  ...
+}:
 {
   networking = {
     inherit hostName;
@@ -173,15 +178,28 @@
     };
   };
 
-  # determinate-nixd GCs unrooted paths but never prunes profile generations
-  launchd.daemons.nix-delete-old-generations = {
+  # determinate-nixd GCs unrooted paths but never prunes profile generations or stale
+  # gcroots (direnv, result links). programs.nh.clean requires nix.enable, so define it here.
+  launchd.daemons.nh-clean = {
+    path = [
+      "/nix/var/nix/profiles/default/bin"
+      "/usr/bin"
+      "/bin"
+    ];
     serviceConfig = {
-      Label = "nix.delete-old-generations";
+      Label = "nh.clean";
       ProgramArguments = [
-        "/nix/var/nix/profiles/default/bin/nix-collect-garbage"
-        "--delete-older-than"
+        "${config.programs.nh.package}/bin/nh"
+        "clean"
+        "all"
+        "--keep"
+        "5"
+        "--keep-since"
         "14d"
       ];
+      WorkingDirectory = "/var/root";
+      LowPriorityIO = true;
+      ProcessType = "Background";
       StartCalendarInterval = [
         {
           Hour = 3;

@@ -17,7 +17,7 @@
     shellAliases = {
       g = "git";
       ls = "eza";
-      sw = "sudo darwin-rebuild switch";
+      sw = "nh darwin switch --ask";
       tree = "eza --tree";
     };
 
@@ -38,6 +38,11 @@
   programs._1password.enable = true;
 
   programs.fish.enable = true;
+
+  programs.nh = {
+    enable = true;
+    flake = "/etc/nix-darwin";
+  };
 
   users.knownUsers = [ primaryUser ];
 
